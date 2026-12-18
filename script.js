@@ -1,151 +1,83 @@
 
-/* ==================================
-   BINUTHI LOVE SURPRISE WEBSITE
-================================== */
+document.addEventListener("DOMContentLoaded", () => {
 
+    // Background Music
+    const bgMusic = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
 
-/* Background Music */
+    window.toggleMusic = function () {
+        if (!bgMusic) return;
 
-const music = document.getElementById("backgroundMusic");
-const musicBtn = document.getElementById("musicBtn");
+        if (bgMusic.paused) {
+            bgMusic.play()
+                .then(() => {
+                    if (musicBtn) musicBtn.textContent = "⏸ Pause Music";
+                })
+                .catch(error => console.log("Music error:", error));
+        } else {
+            bgMusic.pause();
+            if (musicBtn) musicBtn.textContent = "🎵 Play Music";
+        }
+    };
 
-let isPlaying = false;
+    // Load 29 Photos
+    const gallery = document.getElementById("gallery");
 
-function toggleMusic() {
+    if (gallery) {
+        for (let i = 1; i <= 29; i++) {
+            const img = document.createElement("img");
 
-    if (isPlaying) {
+            img.src = `image/photo${i}.jpg`;
+            img.alt = `Dushta Suri Memory ${i}`;
+            img.loading = "lazy";
 
-        music.pause();
+            img.onerror = function () {
+                this.parentElement.remove();
+            };
 
-        musicBtn.innerHTML = "♫ Play Music";
+            const card = document.createElement("div");
+            card.className = "photo-card";
+            card.appendChild(img);
 
-        isPlaying = false;
-
-    } else {
-
-        music.play().then(() => {
-
-            musicBtn.innerHTML = "♫ Pause Music";
-
-            isPlaying = true;
-
-        }).catch(() => {
-
-            alert("Please check your music.mp3 file!");
-
-        });
-
+            gallery.appendChild(card);
+        }
     }
 
-}
-
-
-/* Load 29 Photos Automatically */
-
-const gallery = document.getElementById("photoGallery");
-
-for (let i = 1; i <= 29; i++) {
-
-    const card = document.createElement("div");
-
-    card.className = "photo-card";
-
-    card.innerHTML = `
-        <img
-            src="image/photo${i}.jpg"
-            alt="Our Memory ${i}"
-            loading="lazy"
-            onerror="this.parentElement.style.display='none'"
-        >
-
-        <p>Memory ${i} ❤️</p>
-    `;
-
-    gallery.appendChild(card);
-
-}
-
-
-/* Floating Hearts */
-
-function createHearts(amount = 1) {
-
-    const container = document.getElementById("hearts-container");
-
-    const heartTypes = [
-        "❤️",
-        "💕",
-        "💗",
-        "💖",
-        "💜"
-    ];
-
-    for (let i = 0; i < amount; i++) {
-
+    // Floating Hearts
+    function createHeart() {
         const heart = document.createElement("div");
 
+        heart.innerHTML = "❤️";
         heart.className = "floating-heart";
 
-        heart.innerHTML =
-            heartTypes[Math.floor(Math.random() * heartTypes.length)];
-
         heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 4) + "s";
 
-        heart.style.fontSize =
-            (15 + Math.random() * 25) + "px";
+        document.body.appendChild(heart);
 
-        heart.style.animationDuration =
-            (5 + Math.random() * 5) + "s";
-
-        container.appendChild(heart);
-
-        setTimeout(() => {
-
-            heart.remove();
-
-        }, 10000);
-
+        setTimeout(() => heart.remove(), 7000);
     }
 
-}
+    setInterval(createHeart, 500);
 
+    // Love Message
+    window.showLove = function () {
+        alert(
+            "I LOVE YOU DUSHTA SURI ❤️\n\n" +
+            "You are my favourite person.\n" +
+            "Thank you for being part of my life. 💗"
+        );
+    };
 
-/* Continuous Floating Hearts */
+    // Final Surprise
+    window.finalSurprise = function () {
+        const finalMessage = document.getElementById("finalMessage");
 
-setInterval(() => {
+        if (finalMessage) {
+            finalMessage.innerHTML =
+                "I LOVE YOU, DUSHTA SURI! ❤️<br>" +
+                "You are a beautiful part of my life. 💗";
+        }
+    };
 
-    createHearts(2);
-
-}, 900);
-
-
-/* Open Love Surprise */
-
-function showLove() {
-
-    document.getElementById("message").scrollIntoView({
-        behavior: "smooth"
-    });
-
-    createHearts(25);
-
-}
-
-
-/* Final Surprise */
-
-function finalSurprise() {
-
-    const message = document.getElementById("finalMessage");
-
-    message.innerHTML = "I LOVE YOU, BINUTHI! ❤️";
-
-    createHearts(60);
-
-    if (!isPlaying) {
-
-        toggleMusic();
-
-    }
-
-}
+});
